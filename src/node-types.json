@@ -268,6 +268,10 @@
           "named": true
         },
         {
+          "type": "qualified_generic_type",
+          "named": true
+        },
+        {
           "type": "qualified_type",
           "named": true
         },
@@ -656,6 +660,10 @@
           "named": true
         },
         {
+          "type": "qualified_generic_type",
+          "named": true
+        },
+        {
           "type": "qualified_type",
           "named": true
         },
@@ -716,6 +724,10 @@
           },
           {
             "type": "parenthesized_type",
+            "named": true
+          },
+          {
+            "type": "qualified_generic_type",
             "named": true
           },
           {
@@ -785,6 +797,10 @@
             "named": true
           },
           {
+            "type": "qualified_generic_type",
+            "named": true
+          },
+          {
             "type": "qualified_type",
             "named": true
           },
@@ -843,6 +859,10 @@
             "named": true
           },
           {
+            "type": "qualified_generic_type",
+            "named": true
+          },
+          {
             "type": "qualified_type",
             "named": true
           },
@@ -878,6 +898,10 @@
           },
           {
             "type": "parenthesized_type",
+            "named": true
+          },
+          {
+            "type": "qualified_generic_type",
             "named": true
           },
           {
@@ -999,6 +1023,10 @@
           },
           {
             "type": "parenthesized_type",
+            "named": true
+          },
+          {
+            "type": "qualified_generic_type",
             "named": true
           },
           {
@@ -1210,6 +1238,10 @@
             "named": true
           },
           {
+            "type": "qualified_generic_type",
+            "named": true
+          },
+          {
             "type": "qualified_type",
             "named": true
           },
@@ -1272,6 +1304,10 @@
           "named": true
         },
         {
+          "type": "qualified_generic_type",
+          "named": true
+        },
+        {
           "type": "qualified_type",
           "named": true
         },
@@ -1312,6 +1348,10 @@
         },
         {
           "type": "parenthesized_type",
+          "named": true
+        },
+        {
+          "type": "qualified_generic_type",
           "named": true
         },
         {
@@ -1493,6 +1533,10 @@
           "named": true
         },
         {
+          "type": "qualified_generic_type",
+          "named": true
+        },
+        {
           "type": "qualified_type",
           "named": true
         },
@@ -1553,6 +1597,10 @@
           },
           {
             "type": "parenthesized_type",
+            "named": true
+          },
+          {
+            "type": "qualified_generic_type",
             "named": true
           },
           {
@@ -1638,6 +1686,10 @@
         },
         {
           "type": "parenthesized_type",
+          "named": true
+        },
+        {
+          "type": "qualified_generic_type",
           "named": true
         },
         {
@@ -1755,6 +1807,10 @@
         },
         {
           "type": "parenthesized_type",
+          "named": true
+        },
+        {
+          "type": "qualified_generic_type",
           "named": true
         },
         {
@@ -1951,6 +2007,10 @@
             "named": true
           },
           {
+            "type": "qualified_generic_type",
+            "named": true
+          },
+          {
             "type": "qualified_type",
             "named": true
           },
@@ -1992,6 +2052,10 @@
         },
         {
           "type": "parenthesized_type",
+          "named": true
+        },
+        {
+          "type": "qualified_generic_type",
           "named": true
         },
         {
@@ -2055,6 +2119,10 @@
           },
           {
             "type": "parenthesized_type",
+            "named": true
+          },
+          {
+            "type": "qualified_generic_type",
             "named": true
           },
           {
@@ -2142,6 +2210,10 @@
           "named": true
         },
         {
+          "type": "qualified_generic_type",
+          "named": true
+        },
+        {
           "type": "qualified_type",
           "named": true
         },
@@ -2185,6 +2257,10 @@
           "named": true
         },
         {
+          "type": "qualified_generic_type",
+          "named": true
+        },
+        {
           "type": "qualified_type",
           "named": true
         },
@@ -2202,6 +2278,16 @@
       "enum": {
         "multiple": false,
         "required": true,
+        "types": [
+          {
+            "type": "type_identifier",
+            "named": true
+          }
+        ]
+      },
+      "member": {
+        "multiple": false,
+        "required": false,
         "types": [
           {
             "type": "type_identifier",
@@ -2489,6 +2575,10 @@
             "named": true
           },
           {
+            "type": "qualified_generic_type",
+            "named": true
+          },
+          {
             "type": "qualified_type",
             "named": true
           },
@@ -2600,6 +2690,10 @@
           },
           {
             "type": "parenthesized_type",
+            "named": true
+          },
+          {
+            "type": "qualified_generic_type",
             "named": true
           },
           {

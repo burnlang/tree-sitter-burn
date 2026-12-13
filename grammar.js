@@ -159,10 +159,29 @@ module.exports = grammar({
     enum_body: ($) => prec.dynamic(3, seq('{', sepBy(optional(choice(',', ';')), $.enum_variant), '}')),
     enum_variant: ($) => seq($.identifier, optional(field('fields', $.parameters))),
 
-    _type: ($) => choice($._type_name, $.qualified_type, $.generic_type, $.array_type, $.map_type, $.optional_type, $.function_type, $.parenthesized_type),
+    _type: ($) =>
+      choice(
+        $._type_name,
+        $.qualified_type,
+        $.generic_type,
+        $.qualified_generic_type,
+        $.array_type,
+        $.map_type,
+        $.optional_type,
+        $.function_type,
+        $.parenthesized_type,
+      ),
     _type_name: ($) => alias($.identifier, $.type_identifier),
     type_identifier: ($) => alias($.identifier, 'type_identifier'),
-    qualified_type: ($) => seq(field('enum', $.type_identifier), '.', field('variant', $.type_identifier)),
+    qualified_type: ($) =>
+      prec.right(
+        seq(
+          field('enum', $.type_identifier),
+          '.',
+          field('variant', $.type_identifier),
+          optional(seq('.', field('member', $.type_identifier))),
+        ),
+      ),
     generic_type: ($) => prec(1, seq($._type_name, '<', commaSep($._type), '>')),
     qualified_generic_type: ($) => prec(1, seq($.qualified_type, '<', commaSep($._type), '>')),
     array_type: ($) => seq('[', $._type, ']'),

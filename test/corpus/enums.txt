@@ -39,3 +39,34 @@ Shape.Circle c = Shape.Circle(1.0) as Shape.Circle
       (qualified_type
         enum: (type_identifier)
         variant: (type_identifier)))))
+
+================================================================================
+Module-qualified generic enum types and variants
+================================================================================
+
+fun show(m: L.Maybe<int>): bool {
+    return m is L.Maybe.Some
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    parameters: (parameters
+      (parameter
+        name: (identifier)
+        type: (qualified_generic_type
+          (qualified_type
+            enum: (type_identifier)
+            variant: (type_identifier))
+          (type_identifier))))
+    return_type: (type_identifier)
+    body: (block
+      (return_statement
+        (is_expression
+          (identifier)
+          (qualified_type
+            enum: (type_identifier)
+            variant: (type_identifier)
+            member: (type_identifier)))))))
