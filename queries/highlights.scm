@@ -80,10 +80,16 @@
   "in"
   "return"
   "match"
+  "throw"
+  "try"
+  "catch"
+  "finally"
 ] @keyword.control
 
 (break_statement) @keyword.control
 (continue_statement) @keyword.control
+
+(try_expression "?" @operator)
 
 [
   "="

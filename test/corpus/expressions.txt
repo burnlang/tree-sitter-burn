@@ -128,3 +128,30 @@ var s = match n {
       (match_arm
         (string
           (string_content))))))
+
+============================================================
+Error propagation and qualified generic new
+============================================================
+
+var n = parse(s)?
+var s = new C.Stack<int>()
+
+------------------------------------------------------------
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (try_expression
+      (call_expression
+        (identifier)
+        (arguments
+          (identifier)))))
+  (variable_declaration
+    (identifier)
+    (new_expression
+      (qualified_generic_type
+        (qualified_type
+          (type_identifier)
+          (type_identifier))
+        (type_identifier))
+      (arguments))))

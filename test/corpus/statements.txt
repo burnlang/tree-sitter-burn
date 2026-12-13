@@ -111,3 +111,50 @@ rex.fetch(thing: string): string {
     (block
       (return_statement
         (identifier)))))
+
+============================================================
+Exceptions
+============================================================
+
+try {
+    throw new ParseError("bad", 3)
+} catch (e: ParseError) {
+    print(e.message)
+} catch (e) {
+} catch {
+} finally {
+    done()
+}
+
+------------------------------------------------------------
+
+(source_file
+  (try_statement
+    (block
+      (throw_statement
+        (new_expression
+          (type_identifier)
+          (arguments
+            (string
+              (string_content))
+            (number)))))
+    (catch_clause
+      (identifier)
+      (type_identifier)
+      (block
+        (call_expression
+          (identifier)
+          (arguments
+            (member_expression
+              (identifier)
+              (property_identifier))))))
+    (catch_clause
+      (identifier)
+      (block))
+    (catch_clause
+      (block))
+    (finally_clause
+      (block
+        (call_expression
+          (identifier)
+          (arguments))))))

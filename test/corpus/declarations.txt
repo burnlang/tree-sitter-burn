@@ -170,3 +170,59 @@ def abstract struct Base(name: string) : Root(name) :: Shape {
         (block
           (return_statement
             (number)))))))
+
+============================================================
+Value types, generic enums and value loops
+============================================================
+
+def value Vec {
+    float32 x
+    float32 y
+}
+
+def enum Maybe<T> {
+    Some(value: T),
+    Nothing
+}
+
+for &v in vs {
+    v.x = 1
+}
+
+------------------------------------------------------------
+
+(source_file
+  (definition
+    (definition_kind)
+    (type_identifier))
+  (block
+    (typed_declaration
+      (type_identifier)
+      (identifier))
+    (typed_declaration
+      (type_identifier)
+      (identifier)))
+  (definition
+    (definition_kind)
+    (type_identifier)
+    (type_parameters
+      (identifier))
+    (enum_body
+      (enum_variant
+        (identifier)
+        (parameters
+          (parameter
+            (identifier)
+            (type_identifier))))
+      (enum_variant
+        (identifier))))
+  (for_statement
+    (reference_marker)
+    (identifier)
+    (identifier)
+    (block
+      (assignment_expression
+        (member_expression
+          (identifier)
+          (property_identifier))
+        (number)))))

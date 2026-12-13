@@ -135,7 +135,7 @@ module.exports = grammar({
 
     _record_definition: ($) =>
       seq(
-        alias(choice('type', 'record', 'annotation', 'alias'), $.definition_kind),
+        alias(choice('type', 'value', 'record', 'annotation', 'alias'), $.definition_kind),
         field('name', $.type_identifier),
         optional($.type_parameters),
         optional(choice(seq('=', field('value', $._type)), field('body', $.record_body))),
@@ -154,7 +154,7 @@ module.exports = grammar({
     interface_body: ($) => prec.dynamic(3, seq('{', repeat(choice($.function_declaration, ',', ';')), '}')),
 
     _enum_definition: ($) =>
-      seq(alias('enum', $.definition_kind), field('name', $.type_identifier), field('body', $.enum_body)),
+      seq(alias('enum', $.definition_kind), field('name', $.type_identifier), optional($.type_parameters), field('body', $.enum_body)),
 
     enum_body: ($) => prec.dynamic(3, seq('{', sepBy(optional(choice(',', ';')), $.enum_variant), '}')),
     enum_variant: ($) => seq($.identifier, optional(field('fields', $.parameters))),
@@ -164,6 +164,7 @@ module.exports = grammar({
     type_identifier: ($) => alias($.identifier, 'type_identifier'),
     qualified_type: ($) => seq(field('enum', $.type_identifier), '.', field('variant', $.type_identifier)),
     generic_type: ($) => prec(1, seq($._type_name, '<', commaSep($._type), '>')),
+    qualified_generic_type: ($) => prec(1, seq($.qualified_type, '<', commaSep($._type), '>')),
     array_type: ($) => seq('[', $._type, ']'),
     map_type: ($) => seq('{', $._type, ':', $._type, '}'),
     optional_type: ($) => prec(2, seq($._type, '?')),
@@ -181,6 +182,8 @@ module.exports = grammar({
         $.return_statement,
         $.break_statement,
         $.continue_statement,
+        $.throw_statement,
+        $.try_statement,
         $.block,
         $.unsafe_block,
         $.asm_block,
@@ -262,11 +265,21 @@ module.exports = grammar({
       ),
 
     _for_header: ($) =>
-      seq(field('name', $.identifier), optional(seq(',', field('value', $.identifier))), 'in', field('iterable', $._expression)),
+      seq(optional(alias('&', $.reference_marker)), field('name', $.identifier), optional(seq(',', field('value', $.identifier))), 'in', field('iterable', $._expression)),
 
     return_statement: ($) => prec.right(seq('return', optional($._expression))),
     break_statement: (_) => 'break',
     continue_statement: (_) => 'continue',
+    throw_statement: ($) => prec.right(seq('throw', $._expression)),
+    try_statement: ($) =>
+      prec.right(seq('try', field('body', $.block), repeat($.catch_clause), optional($.finally_clause))),
+    catch_clause: ($) =>
+      seq(
+        'catch',
+        optional(seq('(', field('name', $.identifier), optional(seq(':', field('type', $._type))), ')')),
+        field('body', $.block),
+      ),
+    finally_clause: ($) => seq('finally', field('body', $.block)),
 
     block: ($) => prec.dynamic(1, seq('{', repeat(choice($._statement, $.function_declaration, ';')), '}')),
 
@@ -289,6 +302,7 @@ module.exports = grammar({
         $.member_expression,
         $.index_expression,
         $.non_null_expression,
+        $.try_expression,
         $.cast_expression,
         $.is_expression,
         $.new_expression,
@@ -382,9 +396,10 @@ module.exports = grammar({
       prec(PREC.postfix, seq(field('object', $._expression), alias(token.immediate(prec(2, /[ \t]*\[/)), '['), field('index', $._expression), ']')),
 
     non_null_expression: ($) => prec(PREC.postfix, seq($._expression, '!!')),
+    try_expression: ($) => prec(PREC.postfix, seq($._expression, '?')),
 
     new_expression: ($) =>
-      prec(PREC.call, seq('new', field('type', choice($._type_name, $.generic_type)), field('arguments', $.arguments))),
+      prec(PREC.call, seq('new', field('type', choice($._type_name, $.generic_type, $.qualified_type, $.qualified_generic_type)), field('arguments', $.arguments))),
 
     lambda: ($) =>
       seq(
